@@ -1,0 +1,8 @@
+{
+  "layout": "page.njk",
+  "title": "Contact",
+  "permalink": "/contact/",
+  "description": "Get in touch with Creative Commons Canada.",
+  "formSubject": "Message from the Creative Commons Canada website",
+  "formMessageLabel": "Your message"
+}

@@ -1,0 +1,38 @@
+---
+layout: base.njk
+---
+<div class="wrap prose page">
+  <h1>{{ title }}</h1>
+  {{ content | prefixLinks | safe }}
+
+  {# The contact form appears on any page whose .11tydata.json sets "formSubject". #}
+  {% if formSubject %}
+    {% if site.formKey == "YOUR-WEB3FORMS-ACCESS-KEY" %}
+      <p class="notice">The contact form is not set up yet. Add the Web3Forms access key in <code>src/_data/site.json</code>.</p>
+    {% else %}
+    <form class="form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="{{ site.formKey }}">
+      <input type="hidden" name="subject" value="{{ formSubject }}">
+      <input type="hidden" name="from_name" value="{{ site.name }} website">
+      <input type="hidden" name="redirect" value="{{ site.url }}/thanks/">
+      {# Honeypot: hidden from people, but bots tick it, and Web3Forms then drops the message. #}
+      <p class="hp" aria-hidden="true"><label>Leave this box empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
+      <p>
+        <label for="f-name">Your name <span class="optional">(optional)</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100">
+      </p>
+      <p>
+        <label for="f-email">Your email address</label>
+        <span class="hint" id="f-email-hint">We only use it to reply to you.</span>
+        <input id="f-email" name="email" type="email" required autocomplete="email" maxlength="200" aria-describedby="f-email-hint">
+      </p>
+      <p>
+        <label for="f-message">{{ formMessageLabel or "Your message" }}</label>
+        <textarea id="f-message" name="message" rows="6" required maxlength="3000"></textarea>
+      </p>
+      <p class="actions"><button class="btn" type="submit">Send message</button></p>
+      <p class="small muted">Your message is sent to us by email through Web3Forms, a form delivery service. <a href="{{ '/about-this-site/' | url }}">How we handle your message</a>.</p>
+    </form>
+    {% endif %}
+  {% endif %}
+</div>

@@ -1,0 +1,124 @@
+---
+layout: base.njk
+---
+{# The home page. All wording comes from src/index.md, so editors can change it in Pages CMS. #}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">{{ eyebrow or site.name }}</p>
+      <h1>{{ tagline }}</h1>
+      <p class="lead">{{ subtitle }}</p>
+      <p class="actions">
+        <a class="btn" href="{{ '/contact/' | url }}">Say hello</a>
+        {% if site.communityUrl %}<a class="btn btn-alt" href="{{ site.communityUrl }}">{{ site.communityLabel }}</a>{% endif %}
+      </p>
+    </div>
+    {# Decorative tiles drawn in CSS in the Creative Commons colours: no image to download. #}
+    <div class="art" aria-hidden="true"><span class="t1"></span><span class="t2"></span><span class="t3"></span><span class="t4"></span></div>
+  </div>
+</section>
+
+<section class="band band-rule">
+  <div class="wrap">
+    <div class="prose intro">
+      {{ content | prefixLinks | safe }}
+    </div>
+  </div>
+</section>
+
+{% if statementHeading %}
+<section class="band band-deep">
+  <div class="wrap">
+    <h2>{{ statementHeading }}</h2>
+    <ul class="trio">
+      {% for s in statement %}
+      <li><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{% if ways.length %}
+<section class="band">
+  <div class="wrap">
+    <h2>{{ waysHeading }}</h2>
+    <ul class="cards">
+      {% for w in ways %}
+      <li>
+        <a class="card" href="{{ w.url | url }}">
+          <span class="num" aria-hidden="true">{{ "0" if loop.index < 10 }}{{ loop.index }}</span>
+          <h3>{{ w.title }}</h3>
+          <p>{{ w.text }}</p>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{# Videos are plain links, not embeds, so nothing loads from YouTube or Vimeo.
+   A video with no address is hidden. #}
+{% set shownVideos = (videos or []) | selectattr("url") %}
+{% if shownVideos.length %}
+<section class="band band-soft">
+  <div class="wrap">
+    <h2>{{ videosHeading or "Watch" }}</h2>
+    <ul class="videos">
+      {% for v in shownVideos %}
+      <li>
+        <a class="video" href="{{ v.url }}">
+          <span class="poster" aria-hidden="true"><span class="play"></span></span>
+          <div class="video-body">
+            <p class="meta">{{ v.platform }}{% if v.by %} · {{ v.by }}{% endif %}{% if v.length %} · {{ v.length }}{% endif %}</p>
+            <h3>{{ v.title or ("A video on " + (v.platform or "the web")) }}</h3>
+            <p class="go">Watch on {{ v.platform or "the video site" }} <span aria-hidden="true">&#8599;</span></p>
+          </div>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="small muted">These are links, not embedded players. This site sends nothing to YouTube or Vimeo, and they only see you if you choose to watch.</p>
+  </div>
+</section>
+{% endif %}
+
+{% if featured.title %}
+<section class="band">
+  <div class="wrap">
+    <div class="feature">
+      <p class="eyebrow">{{ featured.label }}</p>
+      <h2>{{ featured.title }}</h2>
+      <p>{{ featured.text }}</p>
+      {% if featured.url %}<p><a class="btn" href="{{ featured.url | url }}">{{ featured.linkText or "Read more" }}</a></p>{% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if people.people.length %}
+<section class="band band-rule">
+  <div class="wrap">
+    <h2>Who we are</h2>
+    <ul class="people-strip">
+      {% for p in people.people %}
+      <li><strong>{{ p.name }}</strong><span>{{ p.role }}</span></li>
+      {% endfor %}
+    </ul>
+    <p><a href="{{ '/about/' | url }}">Meet the leadership team</a></p>
+  </div>
+</section>
+{% endif %}
+
+{% if closingHeading %}
+<section class="band band-gold cta-band">
+  <div class="wrap">
+    <h2>{{ closingHeading }}</h2>
+    <p class="actions">
+      <a class="btn" href="{{ '/contact/' | url }}">Contact us</a>
+      {% if site.communityUrl %}<a class="btn btn-alt" href="{{ site.communityUrl }}">{{ site.communityLabel }}</a>{% endif %}
+    </p>
+  </div>
+</section>
+{% endif %}

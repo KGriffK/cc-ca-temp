@@ -1,0 +1,7 @@
+[
+  { "title": "About", "url": "/about/" },
+  { "title": "Get involved", "url": "/get-involved/" },
+  { "title": "Share your work", "url": "/share-your-work/" },
+  { "title": "Find CC works", "url": "/find-cc-works/" },
+  { "title": "Contact", "url": "/contact/", "cta": true }
+]

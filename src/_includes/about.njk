@@ -1,0 +1,20 @@
+---
+layout: page.njk
+---
+{{ content | safe }}
+
+{% if people.people.length %}
+<h2>Our leadership</h2>
+<ul class="profiles">
+{% for p in people.people %}
+  <li class="profile">
+    <span class="avatar" aria-hidden="true">{{ p.name | first }}</span>
+    <div>
+      <h3>{{ p.name }}</h3>
+      <p class="role">{{ p.role }}</p>
+      <p>{{ p.bio }}</p>
+    </div>
+  </li>
+{% endfor %}
+</ul>
+{% endif %}

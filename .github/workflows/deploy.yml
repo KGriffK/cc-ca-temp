@@ -1,0 +1,57 @@
+# Builds the site and publishes it to GitHub Pages every time you push to main.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          # Node 24 is the current long-term-support version.
+          node-version: 24
+          cache: npm
+      # npm ci needs package-lock.json to be committed.
+      - run: npm ci
+      # PATH_PREFIX makes links work under https://NAME.github.io/repo-name/.
+      # If you attach a custom domain, change this to: PATH_PREFIX: /
+      - run: npx eleventy
+        env:
+          PATH_PREFIX: /${{ github.event.repository.name }}/
+      # Stop the deploy if any file is over 300 KB, for example a photo that
+      # was uploaded without being resized. Resize it and save again.
+      - name: Check file sizes
+        run: |
+          big=$(find _site -type f -size +300k)
+          if [ -n "$big" ]; then
+            echo "These files are over 300 KB. Resize or compress them, then save again:"
+            echo "$big"
+            exit 1
+          fi
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

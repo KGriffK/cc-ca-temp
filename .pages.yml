@@ -1,0 +1,207 @@
+# Pages CMS settings: which files editors can change, and with which fields.
+# Docs: https://pagescms.org/docs/
+#
+# Images uploaded in Pages CMS go to src/media and are written as /media/...
+# The prefixLinks filter in eleventy.config.js makes them work on GitHub Pages.
+media:
+  input: src/media
+  output: /media
+  # Only web image formats, renamed to safe addresses.
+  extensions: [jpg, jpeg, png, webp, avif, svg]
+  rename: safe
+
+content:
+  - name: home
+    label: Home page
+    type: file
+    path: src/index.md
+    fields:
+      - name: eyebrow
+        label: Small label above the headline
+        type: string
+      - name: tagline
+        label: Headline
+        type: string
+      - name: subtitle
+        label: Sub-headline
+        type: text
+      - name: body
+        label: Introduction
+        type: rich-text
+      - name: statementHeading
+        label: Statement heading (leave empty to hide the dark band)
+        type: string
+      - name: statement
+        label: Statement points
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Word or short phrase
+            type: string
+          - name: text
+            label: One sentence
+            type: text
+      - name: waysHeading
+        label: Cards heading
+        type: string
+      - name: ways
+        label: Cards
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: text
+            label: One sentence
+            type: text
+          - name: url
+            label: Link (a page such as /contact/, or a full web address)
+            type: string
+      - name: videosHeading
+        label: Videos heading
+        type: string
+      - name: videos
+        label: Videos (shown as links, not embedded players)
+        description: A video with no address is hidden. Paste the normal address of the video page, for example https://www.youtube.com/watch?v=...
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: platform
+            label: Site (for example YouTube or Vimeo)
+            type: string
+          - name: by
+            label: Made by (optional)
+            type: string
+          - name: length
+            label: Length (optional, for example 3 min)
+            type: string
+          - name: url
+            label: Video address
+            type: string
+      - name: closingHeading
+        label: Closing line (leave empty to hide the gold band)
+        type: string
+
+  - name: about
+    label: About page
+    type: file
+    path: src/about.md
+    fields:
+      - name: body
+        label: Text
+        type: rich-text
+
+  - name: people
+    label: Leadership
+    type: file
+    path: src/_data/people.json
+    format: json
+    fields:
+      - name: people
+        label: People
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+          - name: role
+            label: Role
+            type: string
+          - name: bio
+            label: Short bio
+            type: text
+
+  - name: get-involved
+    label: Get involved page
+    type: file
+    path: src/get-involved.md
+    fields:
+      - name: body
+        label: Text
+        type: rich-text
+
+  - name: share-your-work
+    label: Share your work page
+    type: file
+    path: src/share-your-work.md
+    fields:
+      - name: body
+        label: Text
+        type: rich-text
+
+  - name: find-cc-works
+    label: Find CC works page
+    type: file
+    path: src/find-cc-works.md
+    fields:
+      - name: body
+        label: Text
+        type: rich-text
+
+  - name: contact
+    label: Contact page
+    type: file
+    path: src/contact.md
+    fields:
+      - name: body
+        label: Text above the form
+        type: rich-text
+
+  - name: featured
+    label: Featured update (home page)
+    type: file
+    path: src/_data/featured.json
+    format: json
+    fields:
+      - name: label
+        label: Small label
+        type: string
+      - name: title
+        label: Title (leave empty to hide the section)
+        type: string
+      - name: text
+        label: Text
+        type: text
+      - name: url
+        label: Link address (optional)
+        type: string
+      - name: linkText
+        label: Link button text
+        type: string
+
+  - name: about-this-site
+    label: About this site (privacy, accessibility, sustainability)
+    type: file
+    path: src/about-this-site.md
+    fields:
+      - name: body
+        label: Text
+        type: rich-text
+
+  - name: site
+    label: Site settings
+    type: file
+    path: src/_data/site.json
+    format: json
+    fields:
+      - name: name
+        label: Organisation name
+        type: string
+      - name: description
+        label: Short description (for search results)
+        type: text
+      - name: communityLabel
+        label: Zulip button text (say where it goes)
+        type: string
+      - name: communityUrl
+        label: Zulip sign-up form address (leave empty to hide the buttons)
+        type: string
+      - name: footer
+        label: Footer line
+        type: string

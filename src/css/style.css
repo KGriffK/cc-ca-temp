@@ -1,0 +1,249 @@
+/* =====================================================================
+   Creative Commons Canada: site styles.
+   Plain CSS, no build step, no downloaded fonts.
+
+   The look: black and white, bold type, square corners and thick lines,
+   with the four Creative Commons brand colours as accents.
+
+   To restyle the site, change the values in the colour blocks below.
+   Check every text colour against its background at
+   https://webaim.org/resources/contrastchecker/ (aim for 4.5:1 or more).
+   ===================================================================== */
+
+/* ---- Light colours (the default) ---- */
+:root {
+  --bg: #ffffff;            /* page background */
+  --soft: #f4f4f4;          /* soft bands and the form box */
+  --ink: #111111;           /* main text, buttons, card borders */
+  --muted: #4d4d4d;         /* secondary text */
+  --line: #111111;          /* thick borders */
+  --hair: #d6d6d6;          /* thin dividers */
+  --link: #0060df;
+  --focus: #0060df;         /* keyboard focus ring */
+  --field: #ffffff;         /* form field background */
+  --field-line: #6b6b6b;    /* form field border */
+
+  /* Creative Commons brand colours. They stay the same in dark mode.
+     Text on them is always --chip-ink (black), which passes 4.5:1 on all four. */
+  --cc-orange: #ed592f;
+  --cc-gold: #efbe00;
+  --cc-green: #04a635;
+  --cc-blue: #05b5da;
+  --chip-ink: #000000;
+
+  /* System fonts: nothing to download. */
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* ---- Dark colours, used when the visitor's device is set to dark mode ---- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --soft: #1e1e1e;
+    --ink: #f2f2f2;
+    --muted: #bdbdbd;
+    --line: #f2f2f2;
+    --hair: #3a3a3a;
+    --link: #8ab4ff;
+    --focus: #8ab4ff;
+    --field: #1a1a1a;
+    --field-line: #9a9a9a;
+  }
+}
+
+/* ---- Visitors who ask for more contrast get stronger text and borders ---- */
+@media (prefers-contrast: more) {
+  :root { --muted: var(--ink); --hair: var(--ink); --field-line: var(--ink); }
+}
+
+/* ---- Areas that are always black (header, dark band, footer) or gold.
+        Setting the colours here makes buttons and links inside them flip automatically. ---- */
+.site-header, .band-deep, .site-footer {
+  --bg: #000000; --soft: #1a1a1a; --ink: #ffffff; --muted: #c8c8c8;
+  --line: #ffffff; --hair: #333333; --link: #ffffff; --focus: var(--cc-gold);
+}
+.band-gold {
+  --bg: var(--cc-gold); --ink: #000000; --muted: #000000;
+  --line: #000000; --link: #000000; --focus: #000000;
+}
+.site-header, .band-deep, .site-footer, .band-gold { background: var(--bg); color: var(--ink); }
+
+/* =====================================================================
+   Base
+   ===================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 1.0625rem/1.65 var(--sans); color: var(--ink); background: var(--bg); }
+.wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.25rem; }
+img { max-width: 100%; height: auto; }
+a { color: var(--link); text-underline-offset: .15em; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+h1, h2, h3 { line-height: 1.08; font-weight: 800; letter-spacing: -.02em; }
+h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); margin: 0 0 1rem; }
+h3 { font-size: 1.3rem; margin: 0 0 .4rem; }
+code { font-family: var(--mono); }
+.muted { color: var(--muted); }
+.small { font-size: .875rem; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--cc-gold); color: var(--chip-ink); padding: .5rem 1rem; z-index: 10; }
+.skip:focus { left: 0; }
+
+/* Small monospace label, used above headings */
+.eyebrow { display: inline-block; font: 700 .8rem/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; background: var(--cc-gold); color: var(--chip-ink); padding: .45rem .6rem; margin: 0 0 1.25rem; }
+
+/* =====================================================================
+   Header
+   ===================================================================== */
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding-top: .9rem; padding-bottom: .9rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 800; font-size: 1.15rem; line-height: 1.1; color: var(--ink); text-decoration: none; }
+/* The four-colour square, drawn in CSS */
+.mark { width: 1.75rem; height: 1.75rem; flex: none; background: conic-gradient(var(--cc-gold) 0 25%, var(--cc-blue) 0 50%, var(--cc-green) 0 75%, var(--cc-orange) 0); }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.4rem; }
+nav a { font-weight: 600; font-size: .95rem; color: var(--ink); text-decoration: none; padding: .2rem 0; border-bottom: 3px solid transparent; }
+nav a:hover, nav a[aria-current="page"] { border-bottom-color: var(--cc-gold); }
+nav a.cta { background: var(--cc-gold); color: var(--chip-ink); padding: .45rem 1rem; border: 2px solid var(--cc-gold); }
+nav a.cta:hover, nav a.cta[aria-current="page"] { background: #ffffff; border-color: #ffffff; }
+
+/* =====================================================================
+   Hero, with tiles drawn in CSS
+   ===================================================================== */
+.hero-grid { display: grid; gap: 2.5rem; align-items: center; padding-top: 3.5rem; padding-bottom: 4rem; }
+.hero h1 { font-size: clamp(2.6rem, 7.5vw, 4.75rem); line-height: 1.02; margin: 0 0 1.25rem; font-weight: 900; letter-spacing: -.035em; }
+.lead { font-size: clamp(1.1rem, 2.4vw, 1.35rem); max-width: 34rem; margin: 0 0 1.5rem; color: var(--muted); }
+
+.art { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 22rem; aspect-ratio: 1; margin: 0 auto; }
+.art .t1 { background: var(--cc-orange); border-radius: 100% 0 0 0; }
+.art .t2 { background: var(--cc-gold); border-radius: 50%; }
+.art .t3 { background: var(--cc-green); }
+.art .t4 { background: var(--cc-blue); border-radius: 0 0 100% 0; }
+
+/* =====================================================================
+   Buttons
+   ===================================================================== */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1rem; margin: 1.5rem 0; }
+.btn { display: inline-block; background: var(--ink); color: var(--bg); padding: .75rem 1.4rem; border: 2px solid var(--ink); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.btn-alt { background: transparent; color: var(--ink); }
+.btn:hover, .btn-alt:hover { background: var(--cc-gold); color: var(--chip-ink); border-color: var(--ink); }
+.band-gold .btn:hover, .band-gold .btn-alt:hover { background: #ffffff; }
+.notice { padding: .75rem 1rem; border-left: 6px solid var(--cc-orange); background: var(--soft); }
+
+/* =====================================================================
+   Bands (full-width sections on the home page)
+   ===================================================================== */
+.band { padding: 4rem 0; }
+.band-soft { background: var(--soft); }
+.band-rule { border-top: 2px solid var(--line); }
+.intro { font-size: 1.3rem; max-width: 46rem; }
+
+.trio { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.trio li { border-top: 6px solid var(--cc-orange); padding-top: 1rem; }
+.trio li:nth-child(4n+2) { border-top-color: var(--cc-gold); }
+.trio li:nth-child(4n+3) { border-top-color: var(--cc-green); }
+.trio li:nth-child(4n) { border-top-color: var(--cc-blue); }
+.trio h3 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 .3rem; }
+.trio p { margin: 0; color: var(--muted); }
+
+/* Cards: the whole card is one link */
+.cards, .videos { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.card, .video { display: flex; flex-direction: column; height: 100%; border: 2px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none; }
+.card:hover, .video:hover { box-shadow: 6px 6px 0 var(--line); }
+.card { padding: 1.5rem; }
+.card .num { align-self: flex-start; font: 700 .85rem/1 var(--mono); padding: .45rem .55rem; margin: 0 0 1rem; background: var(--cc-orange); color: var(--chip-ink); }
+.cards li:nth-child(4n+2) .num { background: var(--cc-gold); }
+.cards li:nth-child(4n+3) .num { background: var(--cc-green); }
+.cards li:nth-child(4n) .num { background: var(--cc-blue); }
+.card h3 { font-size: 1.5rem; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+/* The arrow is decorative: the "/ ''" part stops screen readers announcing it. */
+.card h3::after { content: " \2192"; content: " \2192" / ""; }
+.card p { margin: 0; color: var(--muted); }
+
+/* Videos: a link card with a CSS "poster", so no thumbnail is fetched from YouTube or Vimeo */
+.poster { display: grid; place-items: center; aspect-ratio: 16 / 9; background: var(--cc-blue); border-bottom: 2px solid var(--line); }
+.videos li:nth-child(4n+2) .poster { background: var(--cc-orange); }
+.videos li:nth-child(4n+3) .poster { background: var(--cc-gold); }
+.videos li:nth-child(4n) .poster { background: var(--cc-green); }
+.play { position: relative; width: 4rem; height: 4rem; border-radius: 50%; background: #000000; }
+.play::after { content: ""; position: absolute; left: 1.55rem; top: 1.2rem; border-style: solid; border-width: .8rem 0 .8rem 1.3rem; border-color: transparent transparent transparent #ffffff; }
+.video-body { display: flex; flex-direction: column; gap: .4rem; flex: 1; padding: 1.25rem; }
+.video-body p { margin: 0; }
+.video h3 { font-size: 1.25rem; margin: 0; }
+.meta { font: .8rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.video-body .go { margin-top: auto; padding-top: .5rem; font-weight: 700; text-decoration: underline; text-underline-offset: .15em; }
+
+.feature { border: 2px solid var(--line); padding: 2.25rem; max-width: 50rem; }
+.feature h2 { margin-bottom: .6rem; }
+.feature p { margin: 0 0 1rem; }
+
+.people-strip { list-style: none; padding: 0; margin: 2rem 0 1.5rem; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.people-strip li { border-top: 6px solid var(--cc-orange); padding-top: .8rem; }
+.people-strip li:nth-child(4n+2) { border-top-color: var(--cc-gold); }
+.people-strip li:nth-child(4n+3) { border-top-color: var(--cc-green); }
+.people-strip li:nth-child(4n) { border-top-color: var(--cc-blue); }
+.people-strip strong { display: block; font-size: 1.05rem; line-height: 1.25; }
+.people-strip span { font-size: .9rem; color: var(--muted); }
+
+.cta-band h2 { font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 900; max-width: 18ch; letter-spacing: -.03em; }
+
+/* =====================================================================
+   Inner pages
+   ===================================================================== */
+.prose { max-width: 44rem; }
+.prose p, .prose ul, .prose ol { margin: 0 0 1.1rem; }
+.page { padding-top: 3rem; padding-bottom: 3rem; }
+.page h1 { font-size: clamp(2.4rem, 7vw, 3.8rem); font-weight: 900; letter-spacing: -.03em; margin: 0 0 1.5rem; padding-bottom: 1rem; border-bottom: 6px solid var(--cc-gold); }
+.page h2 { font-size: 1.7rem; margin: 2.5rem 0 .8rem; }
+.credit { font-size: .875rem; color: var(--muted); }
+
+.profiles { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1.25rem; }
+.profile { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; border: 2px solid var(--line); padding: 1.25rem 1.4rem; }
+.profile p { margin: 0 0 .4rem; }
+.profile .role { font: 600 .85rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.profile h3 { margin: 0 0 .2rem; }
+.avatar { width: 3.5rem; height: 3.5rem; display: grid; place-items: center; background: var(--cc-orange); color: var(--chip-ink); font-weight: 800; font-size: 1.5rem; line-height: 1; }
+.profile:nth-child(4n+2) .avatar { background: var(--cc-gold); }
+.profile:nth-child(4n+3) .avatar { background: var(--cc-green); }
+.profile:nth-child(4n) .avatar { background: var(--cc-blue); }
+
+/* =====================================================================
+   Contact form
+   ===================================================================== */
+.form { margin-top: 2rem; padding: 1.5rem; background: var(--soft); border: 2px solid var(--line); }
+.form label { display: block; font-weight: 600; margin-bottom: .25rem; }
+.form .optional, .form .hint { font-weight: 400; color: var(--muted); }
+.form .hint { display: block; font-size: .9rem; margin-bottom: .3rem; }
+.form input[type="text"], .form input[type="email"], .form textarea { width: 100%; font: inherit; color: var(--ink); background: var(--field); border: 2px solid var(--field-line); border-radius: 0; padding: .6rem .75rem; }
+.hp { position: absolute; left: -9999px; }
+
+/* =====================================================================
+   Footer
+   ===================================================================== */
+.site-footer { padding: 3rem 0 2rem; font-size: .95rem; }
+.footer-grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.site-footer h2 { font: 700 .8rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--cc-gold); margin: 0 0 .6rem; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer li { margin: 0 0 .3rem; }
+.site-footer p { margin: .5rem 0; color: var(--muted); }
+.licence { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--hair); font-size: .9rem; }
+.fine { font: .8rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+
+/* =====================================================================
+   Screen sizes, high-contrast mode and printing
+   ===================================================================== */
+@media (min-width: 52rem) {
+  .hero-grid { grid-template-columns: 1.4fr 1fr; }
+}
+@media (max-width: 40rem) {
+  .profile { grid-template-columns: 1fr; }
+}
+/* Windows high-contrast mode removes background colours, so outline the coloured shapes */
+@media (forced-colors: active) {
+  .mark, .art span, .num, .avatar, .poster, .play, .eyebrow { border: 2px solid CanvasText; }
+}
+@media print {
+  .site-header nav, .site-footer, .skip, .art, .form, .poster { display: none; }
+  :root, .site-header, .band-deep, .band-gold { --bg: #fff; --soft: #fff; --ink: #000; --muted: #333; --line: #000; --link: #000; }
+  .band { padding: 1rem 0; }
+  .prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .85em; word-break: break-all; }
+}

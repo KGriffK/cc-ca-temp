@@ -1,0 +1,24 @@
+{
+  "people": [
+    {
+      "name": "Gryph Theriault-Loubier",
+      "role": "Country Leader",
+      "bio": "Coordinates the governance and activities of Creative Commons in Canada. Founder of Thero, a strategy and management collaboratory, and a PhD student at the University of Waterloo."
+    },
+    {
+      "name": "Christina Hendricks",
+      "role": "Global Network Council Representative",
+      "bio": "Professor of Teaching in Philosophy at the University of British Columbia, and an open education researcher and advocate."
+    },
+    {
+      "name": "karen darricades",
+      "role": "Head of Arts and Culture",
+      "bio": "Founding artistic director of Never Gallery Ready and host of the #WeMakeMedia podcast. Her work and her workshops often use materials available under Creative Commons licences."
+    },
+    {
+      "name": "Paul Darvasi",
+      "role": "Head of GLAM, Interactive Media",
+      "bio": "CEO and co-founder of Gold Bug Interactive, and a lecturer at the University of Toronto. He designs games for libraries, schools and museums."
+    }
+  ]
+}

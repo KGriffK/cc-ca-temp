@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="{{ site.lang or 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  {# The Content Security Policy only allows files from this site, plus sending the form to Web3Forms.
+     If you add anything from another site, you must also allow it here. #}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self' https://api.web3forms.com">
+  <meta name="referrer" content="no-referrer">
+  <title>{{ title + " | " if title and title != "Home" }}{{ site.name }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  {% if noindex %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">{% endif %}
+  <meta property="og:title" content="{{ title if title and title != 'Home' else site.name }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="{{ '/favicon.svg' | url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/css/style.css' | url }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="{{ '/' | url }}"><span class="mark" aria-hidden="true"></span>{{ site.name }}</a>
+      <nav aria-label="Main">
+        {% for item in nav %}
+          <a{% if item.cta %} class="cta"{% endif %} href="{{ item.url | url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    {{ content | safe }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="{{ '/' | url }}"><span class="mark" aria-hidden="true"></span>{{ site.name }}</a>
+          <p>{{ site.footer }}</p>
+        </div>
+        <div>
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="{{ '/' | url }}">Home</a></li>
+            {% for item in nav %}
+            <li><a href="{{ item.url | url }}">{{ item.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div>
+          <h2>This site</h2>
+          <ul>
+            <li><a href="{{ '/about-this-site/' | url }}">Privacy, accessibility and sustainability</a></li>
+            {% if site.communityUrl %}<li><a href="{{ site.communityUrl }}">{{ site.communityLabel }}</a></li>{% endif %}
+            <li><a href="https://creativecommons.org/">Creative Commons global site</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="licence">
+        <p>Except where otherwise noted, content on this site is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International licence (CC BY 4.0)</a>.</p>
+        <p class="fine">No cookies, no tracking, no scripts.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

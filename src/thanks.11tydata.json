@@ -1,0 +1,6 @@
+{
+  "layout": "page.njk",
+  "title": "Thank you",
+  "permalink": "/thanks/",
+  "noindex": true
+}
